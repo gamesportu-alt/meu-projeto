@@ -1,0 +1,430 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6f3;
+    color: #26352b;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+}
+
+.cabecalho {
+    background: #176b3a;
+    color: white;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho h1 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.cabecalho p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+#btnNovo {
+    background: white;
+    color: #176b3a;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#btnNovo:hover {
+    background: #e4f1e8;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.painel {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.titulo-agenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.titulo-agenda h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.titulo-agenda p {
+    color: #718078;
+}
+
+.controles {
+    display: flex;
+    gap: 8px;
+}
+
+.controles button {
+    background: #edf3ee;
+    color: #176b3a;
+    font-weight: bold;
+}
+
+.controles button:hover {
+    background: #dcebe0;
+}
+
+.barra-ferramentas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.visualizacoes {
+    display: flex;
+    gap: 5px;
+    background: #edf3ee;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.btn-visao {
+    background: transparent;
+    color: #526057;
+}
+
+.btn-visao.ativo {
+    background: #176b3a;
+    color: white;
+}
+
+input, select, textarea {
+    border: 1px solid #d5ded7;
+    border-radius: 7px;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+    background: white;
+    color: #26352b;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #176b3a;
+}
+
+#dataEscolhida {
+    width: auto;
+}
+
+.resumo {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.resumo-card {
+    flex: 1;
+    padding: 17px;
+    background: #edf5ef;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resumo-card span {
+    font-size: 14px;
+    color: #617066;
+}
+
+.resumo-card strong {
+    font-size: 25px;
+    color: #176b3a;
+}
+
+.calendario {
+    overflow-x: auto;
+}
+
+.grade-semanal {
+    display: grid;
+    grid-template-columns: 75px repeat(7, minmax(110px, 1fr));
+    min-width: 900px;
+}
+
+.cabecalho-dia {
+    background: #edf3ee;
+    padding: 13px 5px;
+    text-align: center;
+    border: 1px solid #e0e8e1;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.cabecalho-dia.hoje {
+    background: #176b3a;
+    color: white;
+}
+
+.celula-horario {
+    min-height: 90px;
+    border: 1px solid #e5ebe6;
+    padding: 5px;
+}
+
+.hora-label {
+    background: #f7f9f7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #68766c;
+}
+
+.agendamento {
+    width: 100%;
+    min-height: 70px;
+    padding: 8px;
+    background: #dff2e4;
+    border-left: 4px solid #20864a;
+    border-radius: 6px;
+    color: #176b3a;
+    text-align: left;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.agendamento:hover {
+    background: #c9e9d2;
+}
+
+.agendamento strong {
+    font-size: 13px;
+}
+
+.vazio {
+    width: 100%;
+    height: 100%;
+    min-height: 70px;
+    background: #fafcf9;
+    color: #a1aaa3;
+    font-size: 12px;
+}
+
+.vazio:hover {
+    background: #edf5ef;
+    color: #176b3a;
+}
+
+.lista-diaria {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-diario {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    align-items: stretch;
+    min-height: 85px;
+}
+
+.hora-diaria {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    color: #647369;
+}
+
+.conteudo-diario {
+    border: 1px solid #e0e8e1;
+    background: #fafcf9;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.conteudo-diario.ocupado {
+    background: #dff2e4;
+    border-left: 5px solid #20864a;
+}
+
+.conteudo-diario h3 {
+    color: #176b3a;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.conteudo-diario p {
+    color: #647369;
+    font-size: 13px;
+}
+
+.conteudo-diario button {
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    width: 100%;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #00000080;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.escondido {
+    display: none;
+}
+
+.modal-conteudo {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-conteudo h2 {
+    margin-bottom: 7px;
+}
+
+.modal-conteudo > p {
+    color: #718078;
+    margin-bottom: 20px;
+}
+
+.fechar {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: #edf3ee;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.botoes-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+#btnSalvar {
+    background: #176b3a;
+    color: white;
+    font-weight: bold;
+}
+
+#btnCancelar {
+    background: #edf3ee;
+    color: #34483a;
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cabecalho h1 {
+        font-size: 22px;
+    }
+
+    #btnNovo {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .container {
+        padding: 0 10px;
+        margin: 15px auto;
+    }
+
+    .painel {
+        padding: 15px;
+    }
+
+    .titulo-agenda {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controles {
+        justify-content: space-between;
+    }
+
+    .barra-ferramentas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .visualizacoes button {
+        flex: 1;
+    }
+
+    #dataEscolhida {
+        width: 100%;
+    }
+
+    .resumo {
+        gap: 8px;
+    }
+
+    .resumo-card {
+        padding: 12px;
+    }
+
+    .item-diario {
+        grid-template-columns: 85px 1fr;
+        gap: 7px;
+    }
+}
