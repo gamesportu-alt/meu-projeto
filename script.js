@@ -320,7 +320,7 @@ function abrirFormulario(data, horario, reserva = null) {
     campoData.value = data;
     campoData.min = dataLocal();
 
-    // Preencher os horários disponíveis
+    // PREENCHER HORÁRIOS DISPONÍVEIS
 
     campoHorario.innerHTML = "";
 
@@ -605,12 +605,14 @@ botoesVisao.forEach(botao => {
 campoData.addEventListener("change", function() {
     const horarioAtual = campoHorario.value;
 
+    const reservaAtual = agendamentoEditando
+        ? agendamentos.find(item => item.id === agendamentoEditando)
+        : null;
+
     abrirFormulario(
         campoData.value,
         horarioAtual || "08:00",
-        agendamentoEditando
-            ? agendamentos.find(item => item.id === agendamentoEditando)
-            : null
+        reservaAtual
     );
 });
 
@@ -618,3 +620,24 @@ campoData.addEventListener("change", function() {
 // INICIAR SITE
 
 renderizarCalendario();
+
+
+// REGISTRAR SERVICE WORKER (PWA)
+
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(registro => {
+                console.log(
+                    "Bola da Vez: aplicativo preparado!",
+                    registro
+                );
+            })
+            .catch(erro => {
+                console.error(
+                    "Erro ao registrar o Service Worker:",
+                    erro
+                );
+            });
+    });
+}
