@@ -1,4 +1,38 @@
 
+// SISTEMA DE ACESSO POR SENHA
+
+const SENHA_ACESSO = "Meu_nome18";
+
+const telaAcesso = document.getElementById("telaAcesso");
+const conteudoApp = document.getElementById("conteudoApp");
+const formAcesso = document.getElementById("formAcesso");
+const senhaDigitada = document.getElementById("senhaDigitada");
+const mensagemAcesso = document.getElementById("mensagemAcesso");
+
+function liberarAcesso() {
+    telaAcesso.classList.add("escondido");
+    conteudoApp.classList.remove("escondido");
+}
+
+if (sessionStorage.getItem("acessoLiberado") === "sim") {
+    liberarAcesso();
+}
+
+formAcesso.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (senhaDigitada.value === SENHA_ACESSO) {
+        sessionStorage.setItem("acessoLiberado", "sim");
+        mensagemAcesso.textContent = "";
+        liberarAcesso();
+    } else {
+        mensagemAcesso.textContent = "Senha incorreta. Tente novamente.";
+        senhaDigitada.value = "";
+        senhaDigitada.focus();
+    }
+});
+
+
 // ELEMENTOS DO HTML
 
 const calendario = document.querySelector("#calendario");
