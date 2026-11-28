@@ -63,6 +63,49 @@ const btnVoltarDetalhes = document.querySelector("#btnVoltarDetalhes");
 const botoesVisao = document.querySelectorAll(".btn-visao");
 
 
+// MÁSCARA AUTOMÁTICA DE TELEFONE
+
+const campoTelefone = document.querySelector("#telefone");
+
+campoTelefone.addEventListener("input", function() {
+
+    let numero = this.value.replace(/\D/g, "");
+
+    numero = numero.substring(0, 11);
+
+    if (numero.length > 10) {
+
+        numero = numero.replace(
+            /^(\d{2})(\d{5})(\d{4}).*/,
+            "($1) $2-$3"
+        );
+
+    } else if (numero.length > 6) {
+
+        numero = numero.replace(
+            /^(\d{2})(\d{4})(\d{0,4}).*/,
+            "($1) $2-$3"
+        );
+
+    } else if (numero.length > 2) {
+
+        numero = numero.replace(
+            /^(\d{2})(\d{0,5})/,
+            "($1) $2"
+        );
+
+    } else if (numero.length > 0) {
+
+        numero = numero.replace(
+            /^(\d*)/,
+            "($1"
+        );
+    }
+
+    this.value = numero;
+});
+
+
 // CONFIGURAÇÕES
 
 const horarios = [];
@@ -383,8 +426,7 @@ function abrirFormulario(data, horario, reserva = null) {
         document.querySelector("#responsavel").value =
             reserva.responsavel;
 
-        document.querySelector("#telefone").value =
-            reserva.telefone;
+        campoTelefone.value = reserva.telefone;
 
         document.querySelector("#jogadores").value =
             reserva.jogadores.join("\n");
@@ -435,7 +477,7 @@ formulario.addEventListener("submit", function(event) {
     const reserva = {
         id: agendamentoEditando || Date.now(),
         responsavel: document.querySelector("#responsavel").value.trim(),
-        telefone: document.querySelector("#telefone").value.trim(),
+        telefone: campoTelefone.value.trim(),
         data: data,
         horario: horario,
         jogadores: jogadores
