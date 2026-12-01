@@ -9,9 +9,9 @@
     <title>Bola da Vez Society</title>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./style.css">
 
-    <!-- CONFIGURAÇÕES DO APLICATIVO -->
+    <!-- CONFIGURAÇÕES DO PWA -->
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#123D25">
 
@@ -28,210 +28,273 @@
 
 <body>
 
+    <!-- TELA DE ACESSO -->
+
     <section id="telaAcesso" class="tela-acesso">
+
         <div class="caixa-acesso">
-            <h1> Bola da Vez Society</h1>
+
+            <h1>Bola da Vez Society</h1>
+
             <p>Digite a senha para acessar a agenda.</p>
-    
+
             <form id="formAcesso">
+
                 <input
                     type="password"
                     id="senhaDigitada"
                     placeholder="Digite sua senha"
                     required
                 >
-    
+
                 <button type="submit">Entrar</button>
-    
+
                 <p id="mensagemAcesso"></p>
-            </form>
-        </div>
-    </section>
-
-    <!-- QUADRO DE HORÁRIOS -->
-
-    <header class="cabecalho">
-        <div>
-            <h1>Agenda Society</h1>
-            <p>Organize os horários do seu campo</p>
-        </div>
-
-        <button id="btnNovo">+ Novo agendamento</button>
-    </header>
-
-    <main class="container">
-
-        <section class="painel">
-
-            <div class="titulo-agenda">
-                <div>
-                    <h2>Agenda</h2>
-                    <p id="periodo"></p>
-                </div>
-
-                <div class="controles">
-                    <button id="btnHoje">Hoje</button>
-                    <button id="btnAnterior">❮</button>
-                    <button id="btnProximo">❯</button>
-                </div>
-            </div>
-
-            <div class="barra-ferramentas">
-
-                <div class="visualizacoes">
-                    <button class="btn-visao ativo" data-view="week">
-                        Semanal
-                    </button>
-
-                    <button class="btn-visao" data-view="day">
-                        Diária
-                    </button>
-                </div>
-
-                <input type="date" id="dataEscolhida">
-
-            </div>
-
-            <div class="resumo">
-
-                <div class="resumo-card">
-                    <span>Agendamentos</span>
-                    <strong id="totalAgendamentos">0</strong>
-                </div>
-
-                <div class="resumo-card">
-                    <span>Jogadores</span>
-                    <strong id="totalJogadores">0</strong>
-                </div>
-
-            </div>
-
-            <div id="calendario" class="calendario"></div>
-
-        </section>
-
-    </main>
-
-    <!-- MODAL DE AGENDAMENTO -->
-
-    <div id="modal" class="modal escondido">
-
-        <div class="modal-conteudo">
-
-            <button id="btnFechar" class="fechar">✕</button>
-
-            <h2 id="tituloModal">Novo agendamento</h2>
-
-            <p>Preencha os dados do jogo.</p>
-
-            <!-- FORMULÁRIO -->
-
-            <form id="formAgendamento">
-
-                <label for="responsavel">
-                    Nome do responsável
-                </label>
-
-                <input
-                    type="text"
-                    id="responsavel"
-                    placeholder="Ex.: João Silva"
-                    required
-                >
-
-                <label for="telefone">
-                    Telefone
-                </label>
-
-                <input
-                    type="tel"
-                    id="telefone"
-                    placeholder="(47) 99999-9999"
-                >
-
-                <label for="data">
-                    Data do jogo
-                </label>
-
-                <input
-                    type="date"
-                    id="data"
-                    required
-                >
-
-                <label for="horario">
-                    Horário
-                </label>
-
-                <select id="horario" required></select>
-
-                <label for="jogadores">
-                    Nomes dos jogadores
-                </label>
-
-                <textarea
-                    id="jogadores"
-                    placeholder="Digite um nome por linha"
-                    rows="5"
-                    required
-                ></textarea>
-
-                <div class="botoes-modal">
-
-                    <button type="submit" id="btnSalvar">
-                        Salvar agendamento
-                    </button>
-
-                    <button type="button" id="btnCancelar">
-                        Voltar
-                    </button>
-
-                </div>
 
             </form>
 
-            <!-- DETALHES DO AGENDAMENTO -->
-
-            <section id="detalhes" class="escondido">
-
-                <div id="informacoesJogo"></div>
-
-                <div class="botoes-modal">
-
-                    <button type="button" id="btnEditar">
-                        Editar agendamento
-                    </button>
-
-                    <button type="button" id="btnExcluir">
-                        Excluir agendamento
-                    </button>
-
-                    <button type="button" id="btnVoltarDetalhes">
-                        Voltar
-                    </button>
-
-                </div>
-
-            </section>
-
         </div>
-    <!-- TELA DE SENHA -->
 
-    <section id="telaAcesso">
-        <!-- Conteúdo da tela de senha -->
     </section>
 
-    <!-- SITE E AGENDA -->
+
+    <!-- CONTEÚDO DO APLICATIVO -->
 
     <div id="conteudoApp" class="escondido">
 
-        <!-- Todo o HTML atual da agenda -->
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho">
+
+            <div>
+                <h1>Agenda Society</h1>
+                <p>Organize os horários do seu campo</p>
+            </div>
+
+            <button id="btnNovo">+ Novo agendamento</button>
+
+        </header>
+
+
+        <!-- QUADRO DE HORÁRIOS -->
+
+        <main class="container">
+
+            <section class="painel">
+
+                <div class="titulo-agenda">
+
+                    <div>
+                        <h2>Agenda</h2>
+                        <p id="periodo"></p>
+                    </div>
+
+                    <div class="controles">
+
+                        <button id="btnHoje">Hoje</button>
+                        <button id="btnAnterior">❮</button>
+                        <button id="btnProximo">❯</button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FERRAMENTAS -->
+
+                <div class="barra-ferramentas">
+
+                    <div class="visualizacoes">
+
+                        <button class="btn-visao ativo" data-view="week">
+                            Semanal
+                        </button>
+
+                        <button class="btn-visao" data-view="day">
+                            Diária
+                        </button>
+
+                    </div>
+
+                    <input type="date" id="dataEscolhida">
+
+                </div>
+
+
+                <!-- RESUMO -->
+
+                <div class="resumo">
+
+                    <div class="resumo-card">
+
+                        <span>Agendamentos</span>
+                        <strong id="totalAgendamentos">0</strong>
+
+                    </div>
+
+                    <div class="resumo-card">
+
+                        <span>Jogadores</span>
+                        <strong id="totalJogadores">0</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CALENDÁRIO -->
+
+                <div id="calendario" class="calendario"></div>
+
+            </section>
+
+        </main>
+
+
+        <!-- MODAL DE AGENDAMENTO -->
+
+        <div id="modal" class="modal escondido">
+
+            <div class="modal-conteudo">
+
+                <button id="btnFechar" class="fechar">✕</button>
+
+                <h2 id="tituloModal">Novo agendamento</h2>
+
+                <p>Preencha os dados do jogo.</p>
+
+
+                <!-- FORMULÁRIO -->
+
+                <form id="formAgendamento">
+
+                    <label for="responsavel">
+                        Nome do responsável
+                    </label>
+
+                    <input
+                        type="text"
+                        id="responsavel"
+                        placeholder="Ex.: João Silva"
+                        required
+                    >
+
+
+                    <label for="telefone">
+                        Telefone
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="telefone"
+                        placeholder="(47) 99999-9999"
+                    >
+
+
+                    <label for="data">
+                        Data do jogo
+                    </label>
+
+                    <input
+                        type="date"
+                        id="data"
+                        required
+                    >
+
+
+                    <label for="horario">
+                        Horário
+                    </label>
+
+                    <select id="horario" required></select>
+
+
+                    <label for="jogadores">
+                        Nomes dos jogadores
+                    </label>
+
+                    <textarea
+                        id="jogadores"
+                        placeholder="Digite um nome por linha"
+                        rows="5"
+                        required
+                    ></textarea>
+
+
+                    <div class="botoes-modal">
+
+                        <button type="submit" id="btnSalvar">
+                            Salvar agendamento
+                        </button>
+
+                        <button type="button" id="btnCancelar">
+                            Voltar
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- DETALHES DO AGENDAMENTO -->
+
+                <section id="detalhes" class="escondido">
+
+                    <div id="informacoesJogo"></div>
+
+                    <div class="botoes-modal">
+
+                        <button type="button" id="btnEditar">
+                            Editar agendamento
+                        </button>
+
+                        <button type="button" id="btnExcluir">
+                            Excluir agendamento
+                        </button>
+
+                        <button type="button" id="btnVoltarDetalhes">
+                            Voltar
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
 
     </div>
 
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
+    <!-- JAVASCRIPT PRINCIPAL -->
+
+    <script src="./script.js"></script>
+
+
+    <!-- REGISTRO DO SERVICE WORKER -->
+
+    <script>
+
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register("./service-worker.js")
+
+                    .then(registration => {
+                        console.log("Service Worker registrado!", registration);
+                    })
+
+                    .catch(error => {
+                        console.error("Erro ao registrar Service Worker:", error);
+                    });
+
+            });
+
+        }
+
+    </script>
 
 </body>
 
